@@ -113,5 +113,41 @@ input_data = pd.DataFrame([{
     "median_income": median_income,
     "ocean_proximity": ocean_proximity
 }])   
+
+st.divider()
+
+if st.button("Predict House Value", type="primary"):
+    prediction = model.predict(input_data)[0]
     
+    st.success("Prediction Completed!")
+
+    st.metric(
+        label="Estimated Median House Price",
+        value= f"${prediction:,.2f}"
+    )
+
+    st.caption(
+        "This is a model estimate based on the historical data"
+    )
+
+    st.badge("California Housing Dataset")
+
+st.divider()
+
+st.subheader("Model Performance Comparison")
+
+results = info["results"]
+
+st.dataframe(
+    results,
+    use_container_width=True,
+    hide_index=True
+)
+
+st.bar_chart(
+    results.set_index("Model")["RMSE"]
+)
+
+st.subheader("Dataset Preview")
+st.dataframe(df, use_container_width=True)
     
